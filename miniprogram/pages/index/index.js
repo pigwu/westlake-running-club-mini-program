@@ -922,6 +922,7 @@ Page({
 
   drawFitWidthImage(ctx, image, x, y, width, height, radius) {
     const imageRatio = image.width / image.height;
+    const boxRatio = width / height;
     const targetWidth = width;
     const targetHeight = width / imageRatio;
     const targetX = x;
@@ -932,7 +933,17 @@ Page({
     ctx.clip();
     ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
     ctx.fillRect(x, y, width, height);
-    ctx.drawImage(image, targetX, targetY, targetWidth, targetHeight);
+
+    if (targetHeight > height) {
+      const sourceWidth = image.width;
+      const sourceHeight = Math.min(image.height, image.width / boxRatio);
+      const sourceX = 0;
+      const sourceY = Math.max(0, (image.height - sourceHeight) * 0.18);
+
+      ctx.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, x, y, width, height);
+    } else {
+      ctx.drawImage(image, targetX, targetY, targetWidth, targetHeight);
+    }
     ctx.restore();
   },
 
