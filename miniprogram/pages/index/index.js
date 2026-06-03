@@ -2,6 +2,17 @@ const app = getApp();
 const db = wx.cloud.database();
 const POSTER_WIDTH = 750;
 const POSTER_HEIGHT = 1200;
+const POSTER_MAX_PIXEL_RATIO = 1.5;
+const POSTER_EXPORT_SCALE = 1.5;
+const SCREENSHOT_FRAME = {
+  x: 66,
+  y: 228,
+  width: 618,
+  height: 552,
+};
+const SCREENSHOT_MAX_WIDTH = 1600;
+const SCREENSHOT_MAX_HEIGHT = 5200;
+const SCREENSHOT_PREVIEW_SCALE = 1.5;
 const DEFAULT_POSTER_BG = "#102a43";
 
 Page({
@@ -192,11 +203,19 @@ Page({
       const file = res.tempFiles && res.tempFiles[0];
 
       if (file && file.tempFilePath) {
+        wx.showLoading({
+          title: "处理图片",
+          mask: true,
+        });
+        const screenshotPath = await this.prepareUploadedScreenshot(file.tempFilePath);
+        wx.hideLoading();
+
         this.setData({
-          screenshotPath: file.tempFilePath,
+          screenshotPath,
         });
       }
     } catch (err) {
+      wx.hideLoading();
       if (err.errMsg && err.errMsg.indexOf("cancel") > -1) {
         return;
       }
@@ -672,13 +691,18 @@ Page({
           }
 
           try {
-            const pixelRatio = wx.getSystemInfoSync().pixelRatio || 1;
-            canvas.width = POSTER_WIDTH * pixelRatio;
-            canvas.height = POSTER_HEIGHT * pixelRatio;
+            const pixelRatio = this.getPosterPixelRatio();
+            const screenshotPreviewPath = await this.createScreenshotPreviewImage(
+              canvas,
+              posterData.screenshotPath
+            );
 
-            const ctx = canvas.getContext("2d");
-            ctx.scale(pixelRatio, pixelRatio);
-            await this.drawPoster(ctx, canvas, posterData);
+            const ctx = this.resetCanvas(canvas, POSTER_WIDTH, POSTER_HEIGHT, pixelRatio);
+            await this.drawPoster(ctx, canvas, {
+              ...posterData,
+              screenshotPath: screenshotPreviewPath || posterData.screenshotPath,
+              screenshotPrepared: !!screenshotPreviewPath,
+            });
 
             const tempFilePath = await this.canvasToImage(canvas);
             resolve(tempFilePath);
@@ -690,7 +714,7 @@ Page({
   },
 
   async drawPoster(ctx, canvas, posterData) {
-    const { screenshotPath, distance, elevation, score, nickName, isGroupTraining } = posterData;
+    const { screenshotPath, distance, elevation, score, nickName, isGroupTraining, screenshotPrepared } = posterData;
     const preparedScreenshotPath = await this.prepareCanvasImageSrc(screenshotPath);
     const screenshot = await this.loadCanvasImage(canvas, preparedScreenshotPath);
     const backgroundSrc = await this.getPosterBackgroundSrc();
@@ -728,7 +752,15 @@ Page({
     this.roundRect(ctx, 54, 176, 116, 10, 5);
     ctx.fill();
 
-    this.drawScreenshotFrame(ctx, screenshot, 66, 228, 618, 552);
+    this.drawScreenshotFrame(
+      ctx,
+      screenshot,
+      SCREENSHOT_FRAME.x,
+      SCREENSHOT_FRAME.y,
+      SCREENSHOT_FRAME.width,
+      SCREENSHOT_FRAME.height,
+      screenshotPrepared
+    );
 
     this.drawMetric(ctx, {
       x: 54,
@@ -789,7 +821,7 @@ Page({
     ctx.fillRect(0, 0, POSTER_WIDTH, POSTER_HEIGHT);
   },
 
-  drawScreenshotFrame(ctx, screenshot, x, y, width, height) {
+  drawScreenshotFrame(ctx, screenshot, x, y, width, height, isPrepared = false) {
     ctx.save();
     ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
     ctx.shadowBlur = 28;
@@ -798,6 +830,11 @@ Page({
     ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
     ctx.fill();
     ctx.restore();
+
+    if (isPrepared) {
+      this.drawCoverImage(ctx, screenshot, x, y, width, height, 14);
+      return;
+    }
 
     this.drawFitWidthImage(ctx, screenshot, x, y, width, height, 14);
   },
@@ -956,6 +993,125 @@ Page({
     });
   },
 
+  async prepareUploadedScreenshot(src) {
+    const compressedPath = await this.compressImageForPoster(src);
+
+    return compressedPath || src;
+  },
+
+  async compressImageForPoster(src) {
+    try {
+      const info = await this.getImageInfo(src);
+      const width = Number(info.width || 0);
+      const height = Number(info.height || 0);
+      const size = this.getCompressedImageSize(width, height);
+      const options = {
+        src,
+        quality: 70,
+      };
+
+      if (size.width && size.height) {
+        options.compressedWidth = size.width;
+        options.compressedHeight = size.height;
+      }
+
+      return await this.compressImage(options);
+    } catch (err) {
+      console.warn("screenshot compress failed", err);
+      return src;
+    }
+  },
+
+  getCompressedImageSize(width, height) {
+    if (!width || !height) {
+      return {};
+    }
+
+    const scale = Math.min(
+      1,
+      SCREENSHOT_MAX_WIDTH / width,
+      SCREENSHOT_MAX_HEIGHT / height
+    );
+
+    return {
+      width: Math.max(1, Math.round(width * scale)),
+      height: Math.max(1, Math.round(height * scale)),
+    };
+  },
+
+  getImageInfo(src) {
+    return new Promise((resolve, reject) => {
+      wx.getImageInfo({
+        src,
+        success: resolve,
+        fail: reject,
+      });
+    });
+  },
+
+  compressImage(options) {
+    return new Promise((resolve, reject) => {
+      wx.compressImage({
+        ...options,
+        success: (res) => resolve(res.tempFilePath || options.src),
+        fail: reject,
+      });
+    });
+  },
+
+  async createScreenshotPreviewImage(canvas, src) {
+    try {
+      const preparedSrc = await this.prepareCanvasImageSrc(src);
+      const image = await this.loadCanvasImage(canvas, preparedSrc);
+      const pixelRatio = Math.min(this.getPosterPixelRatio(), SCREENSHOT_PREVIEW_SCALE);
+      const ctx = this.resetCanvas(
+        canvas,
+        SCREENSHOT_FRAME.width,
+        SCREENSHOT_FRAME.height,
+        pixelRatio
+      );
+
+      this.drawFitWidthImage(
+        ctx,
+        image,
+        0,
+        0,
+        SCREENSHOT_FRAME.width,
+        SCREENSHOT_FRAME.height,
+        0
+      );
+
+      return await this.canvasToImage(canvas, {
+        width: SCREENSHOT_FRAME.width,
+        height: SCREENSHOT_FRAME.height,
+        exportScale: pixelRatio,
+        quality: 0.82,
+      });
+    } catch (err) {
+      console.warn("screenshot preview render failed", err);
+      return "";
+    }
+  },
+
+  resetCanvas(canvas, width, height, pixelRatio) {
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.scale(pixelRatio, pixelRatio);
+
+    return ctx;
+  },
+
+  getPosterPixelRatio() {
+    const systemInfo = wx.getSystemInfoSync();
+    const rawPixelRatio = systemInfo.pixelRatio || 1;
+
+    return Math.max(1, Math.min(rawPixelRatio, POSTER_MAX_PIXEL_RATIO));
+  },
+
   async prepareCanvasImageSrc(src) {
     if (!src || src.indexOf("http") !== 0) {
       return src;
@@ -977,17 +1133,22 @@ Page({
     }
   },
 
-  canvasToImage(canvas) {
+  canvasToImage(canvas, options = {}) {
+    const width = options.width || POSTER_WIDTH;
+    const height = options.height || POSTER_HEIGHT;
+    const exportScale = options.exportScale || POSTER_EXPORT_SCALE;
+    const quality = options.quality || 0.9;
+
     return new Promise((resolve, reject) => {
       wx.canvasToTempFilePath(
         {
           canvas,
-          width: POSTER_WIDTH,
-          height: POSTER_HEIGHT,
-          destWidth: POSTER_WIDTH * 2,
-          destHeight: POSTER_HEIGHT * 2,
+          width,
+          height,
+          destWidth: Math.round(width * exportScale),
+          destHeight: Math.round(height * exportScale),
           fileType: "jpg",
-          quality: 0.95,
+          quality,
           success: (res) => resolve(res.tempFilePath),
           fail: reject,
         },
