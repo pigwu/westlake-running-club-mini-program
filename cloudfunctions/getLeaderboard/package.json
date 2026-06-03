@@ -1,0 +1,12 @@
+{
+  "name": "get-leaderboard",
+  "version": "1.0.0",
+  "description": "Aggregate check-in records for leaderboard rankings.",
+  "main": "index.js",
+  "scripts": {},
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "~2.4.0"
+  }
+}

@@ -1,0 +1,123 @@
+<view class="page">
+  <view class="hero">
+    <view class="kicker">CLUB SCHEDULE</view>
+    <view class="title">活动与计划</view>
+  </view>
+
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="value"
+      class="tab {{activeTab == item.value ? 'active' : ''}}"
+      data-tab="{{item.value}}"
+      bindtap="switchTab"
+    >{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:elif="{{isPlanTab}}" class="timeline">
+    <view wx:if="{{plans.length}}">
+      <view wx:for="{{plans}}" wx:key="_id" class="plan-card" data-id="{{item._id}}" bindtap="openActivityDetail">
+        <view class="timeline-dot"></view>
+        <view class="plan-date">{{item.dateText}}</view>
+        <view class="plan-title">{{item.title}}</view>
+        <view class="plan-location">{{item.location}}</view>
+        <view class="plan-desc">{{item.descriptionPreview}}</view>
+      </view>
+    </view>
+    <view wx:else class="empty">暂无训练计划</view>
+  </view>
+
+  <view wx:elif="{{isEventTab}}" class="event-flow">
+    <view wx:if="{{events.length}}">
+      <view wx:for="{{events}}" wx:key="_id" class="event-card" data-id="{{item._id}}" bindtap="openActivityDetail">
+        <image wx:if="{{item.coverDisplayUrl}}" class="event-cover" src="{{item.coverDisplayUrl}}" mode="aspectFill"></image>
+        <view class="event-body">
+          <view class="event-date">{{item.dateText}}</view>
+          <view class="event-title">{{item.title}}</view>
+          <view class="event-location">{{item.location}}</view>
+          <view class="event-desc">{{item.descriptionPreview}}</view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty">暂无精彩活动</view>
+  </view>
+
+  <view wx:if="{{isAdmin}}" class="fab" bindtap="openPublishPanel">+</view>
+
+  <view wx:if="{{showDetailModal}}" class="detail-modal">
+    <view class="detail-mask" bindtap="closeActivityDetail"></view>
+    <view class="detail-panel">
+      <scroll-view class="detail-scroll" scroll-y>
+        <view class="detail-header">
+          <view class="detail-heading">
+            <view class="detail-type">{{selectedActivity.type}}</view>
+            <view class="detail-title">{{selectedActivity.title}}</view>
+          </view>
+          <view class="detail-close" bindtap="closeActivityDetail">×</view>
+        </view>
+
+        <image
+          wx:if="{{selectedActivity.type == '线下活动' && selectedActivity.coverDisplayUrl}}"
+          class="detail-cover"
+          src="{{selectedActivity.coverDisplayUrl}}"
+          mode="aspectFill"
+        ></image>
+
+        <view class="detail-meta">
+          <view class="detail-meta-item">
+            <view class="detail-meta-label">日期</view>
+            <view class="detail-meta-value">{{selectedActivity.dateText}}</view>
+          </view>
+          <view class="detail-meta-item">
+            <view class="detail-meta-label">地点</view>
+            <view class="detail-meta-value">{{selectedActivity.location}}</view>
+          </view>
+        </view>
+
+        <view class="detail-desc">{{selectedActivity.description}}</view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view wx:if="{{showPublishPanel}}" class="publish-modal">
+    <view class="modal-mask" bindtap="closePublishPanel"></view>
+    <view class="publish-panel">
+      <view class="panel-title">发布活动</view>
+
+      <view class="type-switch">
+        <view
+          class="type-option {{form.isPlanType ? 'active' : ''}}"
+          data-type="训练计划"
+          bindtap="selectPublishType"
+        >训练计划</view>
+        <view
+          class="type-option {{form.isEventType ? 'active' : ''}}"
+          data-type="线下活动"
+          bindtap="selectPublishType"
+        >线下活动</view>
+      </view>
+
+      <input class="input" placeholder="标题" value="{{form.title}}" bindinput="onTitleInput" />
+      <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+        <view class="picker-field">{{form.date || '选择日期'}}</view>
+      </picker>
+      <input class="input" placeholder="集合地点" value="{{form.location}}" bindinput="onLocationInput" />
+      <textarea
+        class="textarea"
+        placeholder="详细要求，如配速、物资"
+        value="{{form.description}}"
+        maxlength="-1"
+        bindinput="onDescriptionInput"
+      ></textarea>
+
+      <view class="cover-picker" bindtap="chooseCoverImage">
+        <image wx:if="{{form.coverTempPath}}" class="cover-preview" src="{{form.coverTempPath}}" mode="aspectFill"></image>
+        <view wx:else class="cover-empty">选择封面图（可选，自动压缩）</view>
+      </view>
+
+      <button class="publish-btn" loading="{{publishing}}" disabled="{{publishing}}" bindtap="publishActivity">发布</button>
+    </view>
+  </view>
+</view>

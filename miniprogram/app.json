@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/leaderboard/leaderboard",
+    "pages/activity/activity",
+    "pages/register/register"
+  ],
+  "window": {
+    "backgroundColor": "#F7F8F4",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#111714",
+    "navigationBarTitleText": "跑团打卡",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#7C837B",
+    "selectedColor": "#18B66A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页打卡",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/leaderboard/leaderboard",
+        "text": "跑团风云榜",
+        "iconPath": "images/icons/business.png",
+        "selectedIconPath": "images/icons/business-active.png"
+      },
+      {
+        "pagePath": "pages/activity/activity",
+        "text": "活动与计划",
+        "iconPath": "images/icons/examples.png",
+        "selectedIconPath": "images/icons/examples-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

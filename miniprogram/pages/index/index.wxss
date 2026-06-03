@@ -1,0 +1,357 @@
+page {
+  background: #0f1210;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 48rpx 32rpx 140rpx;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, #151a16 0%, #0f1210 48%, #24130f 100%);
+}
+
+.hero {
+  padding: 24rpx 0 34rpx;
+}
+
+.kicker {
+  color: #ff6a2a;
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.welcome {
+  margin-top: 16rpx;
+  color: #ffffff;
+  font-size: 48rpx;
+  font-weight: 900;
+}
+
+.hero-line {
+  width: 96rpx;
+  height: 8rpx;
+  margin-top: 22rpx;
+  border-radius: 8rpx;
+  background: #22e07a;
+}
+
+.upload-zone {
+  position: relative;
+  height: 420rpx;
+  overflow: hidden;
+  border: 2rpx solid rgba(255, 255, 255, 0.14);
+  border-radius: 8rpx;
+  background: linear-gradient(135deg, rgba(34, 224, 122, 0.2), rgba(255, 106, 42, 0.22));
+  box-shadow: 0 24rpx 70rpx rgba(0, 0, 0, 0.32);
+}
+
+.screenshot {
+  width: 100%;
+  height: 100%;
+}
+
+.upload-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.upload-mark {
+  width: 104rpx;
+  height: 104rpx;
+  border: 3rpx solid #22e07a;
+  border-radius: 50%;
+  color: #22e07a;
+  font-size: 72rpx;
+  font-weight: 300;
+  line-height: 96rpx;
+  text-align: center;
+}
+
+.upload-title {
+  margin-top: 28rpx;
+  font-size: 36rpx;
+  font-weight: 900;
+}
+
+.upload-subtitle {
+  margin-top: 12rpx;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 24rpx;
+}
+
+.score-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28rpx 0;
+  padding: 22rpx 28rpx;
+  border-left: 8rpx solid #ff6a2a;
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.score-label {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 26rpx;
+}
+
+.score-value {
+  color: #22e07a;
+  font-size: 46rpx;
+  font-weight: 900;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.field {
+  padding: 24rpx;
+  border-radius: 8rpx;
+  background: #ffffff;
+}
+
+.field-label {
+  color: #5d645f;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.number-input {
+  height: 82rpx;
+  margin-top: 8rpx;
+  color: #101410;
+  font-size: 42rpx;
+  font-weight: 900;
+}
+
+.placeholder {
+  color: #bcc4bd;
+}
+
+.group-training-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 86rpx;
+  margin-top: 22rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.12);
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.group-training-label {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 27rpx;
+  font-weight: 800;
+}
+
+.group-training-warning {
+  margin-top: 12rpx;
+  color: #b86a62;
+  font-size: 22rpx;
+  line-height: 1.48;
+}
+
+.template-section {
+  margin-top: 30rpx;
+}
+
+.section-title {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.template-scroll {
+  width: 100%;
+  margin-top: 18rpx;
+  white-space: nowrap;
+}
+
+.template-list {
+  display: inline-flex;
+  gap: 18rpx;
+  padding-right: 32rpx;
+}
+
+.template-card {
+  width: 180rpx;
+  padding: 8rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.12);
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+}
+
+.template-card.selected {
+  border-color: #22e07a;
+  box-shadow: 0 0 0 2rpx rgba(34, 224, 122, 0.28), 0 14rpx 34rpx rgba(34, 224, 122, 0.16);
+}
+
+.template-thumb-wrap {
+  position: relative;
+  width: 158rpx;
+  height: 226rpx;
+  overflow: hidden;
+  border-radius: 6rpx;
+  background: #102a43;
+}
+
+.template-thumb {
+  width: 100%;
+  height: 100%;
+}
+
+.template-thumb-fallback {
+  height: 100%;
+  padding: 0 16rpx;
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 20rpx;
+  font-weight: 800;
+  line-height: 226rpx;
+  text-align: center;
+}
+
+.template-lock-mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.54);
+}
+
+.template-lock-icon {
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 30rpx;
+  line-height: 58rpx;
+  text-align: center;
+}
+
+.template-name {
+  margin-top: 10rpx;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 22rpx;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.template-card.selected .template-name {
+  color: #22e07a;
+}
+
+.template-lock-text {
+  height: 28rpx;
+  margin-top: 4rpx;
+  color: #ff5b4a;
+  font-size: 20rpx;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.template-empty {
+  margin-top: 18rpx;
+  padding: 24rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.12);
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 24rpx;
+}
+
+.submit-btn {
+  height: 98rpx;
+  margin-top: 34rpx;
+  border-radius: 8rpx;
+  background: linear-gradient(90deg, #ff6a2a, #22e07a);
+  color: #07100b;
+  font-size: 30rpx;
+  font-weight: 900;
+  line-height: 98rpx;
+  box-shadow: 0 18rpx 42rpx rgba(34, 224, 122, 0.18);
+}
+
+.submit-btn[disabled] {
+  background: #5c635e;
+  color: rgba(255, 255, 255, 0.62);
+  box-shadow: none;
+}
+
+.poster-modal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44rpx 34rpx;
+  box-sizing: border-box;
+}
+
+.poster-modal-mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.poster-preview-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.poster-preview-image {
+  width: 620rpx;
+  max-height: 78vh;
+  border-radius: 8rpx;
+  box-shadow: 0 24rpx 70rpx rgba(0, 0, 0, 0.42);
+}
+
+.poster-share-btn {
+  width: 620rpx;
+  height: 92rpx;
+  margin-top: 26rpx;
+  border-radius: 8rpx;
+  background: #22e07a;
+  color: #07100b;
+  font-size: 30rpx;
+  font-weight: 900;
+  line-height: 92rpx;
+}
+
+.poster-canvas {
+  position: fixed;
+  left: -9999rpx;
+  top: -9999rpx;
+  width: 750px;
+  height: 1200px;
+}

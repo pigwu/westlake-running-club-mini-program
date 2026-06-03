@@ -1,0 +1,12 @@
+{
+  "name": "publish-activity",
+  "version": "1.0.0",
+  "description": "Publish club activities with server-side admin verification.",
+  "main": "index.js",
+  "scripts": {},
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "~2.4.0"
+  }
+}

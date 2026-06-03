@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="header">
+    <view class="eyebrow">RUN CLUB RANKING</view>
+    <view class="title">跑团风云榜</view>
+  </view>
+
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="value"
+      class="tab {{activeRange === item.value ? 'active' : ''}}"
+      data-range="{{item.value}}"
+      bindtap="switchTab"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="table-head">
+    <text class="rank-head">名次</text>
+    <text class="name-head">昵称</text>
+    <text class="distance-head">总里程</text>
+    <text class="score-head">总积分</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">榜单冲刺中...</view>
+
+  <view wx:elif="{{leaderboard.length}}" class="list">
+    <view
+      wx:for="{{leaderboard}}"
+      wx:key="openid"
+      class="runner {{item.rankClass}}"
+    >
+      <view class="rank-badge {{item.rankClass}}">{{item.rankIcon}}</view>
+      <view class="runner-name">{{item.nickName}}</view>
+      <view class="distance">{{item.totalDistance}} km</view>
+      <view class="score">{{item.totalScore}}</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <view class="empty-title">暂无排行</view>
+    <view class="empty-text">完成打卡后，这里会燃起第一行战绩。</view>
+  </view>
+</view>

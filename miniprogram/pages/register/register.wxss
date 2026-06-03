@@ -1,0 +1,81 @@
+page {
+  background: #f7f8f4;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 56rpx 36rpx 80rpx;
+  box-sizing: border-box;
+}
+
+.hero {
+  padding: 28rpx 0 42rpx;
+}
+
+.eyebrow {
+  color: #18b66a;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 14rpx;
+  color: #111714;
+  font-size: 52rpx;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin-top: 18rpx;
+  color: #657066;
+  font-size: 28rpx;
+}
+
+.form {
+  padding: 36rpx;
+  border-radius: 8rpx;
+  background: #ffffff;
+  box-shadow: 0 18rpx 50rpx rgba(17, 23, 20, 0.08);
+}
+
+.field + .field {
+  margin-top: 28rpx;
+}
+
+.field-label {
+  margin-bottom: 14rpx;
+  color: #111714;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.input {
+  height: 92rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid #dce4db;
+  border-radius: 8rpx;
+  background: #f7f8f4;
+  color: #111714;
+  font-size: 30rpx;
+  box-sizing: border-box;
+}
+
+.placeholder {
+  color: #a1aaa0;
+}
+
+.submit-btn {
+  height: 92rpx;
+  margin-top: 40rpx;
+  border-radius: 8rpx;
+  background: #18b66a;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 92rpx;
+}
+
+.submit-btn[disabled] {
+  background: #9aa39b;
+  color: rgba(255, 255, 255, 0.72);
+}

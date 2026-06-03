@@ -1,0 +1,96 @@
+<view class="page">
+  <view class="hero">
+    <view class="kicker">TODAY CHECK-IN</view>
+    <view class="welcome">欢迎回来，{{welcomeName}}</view>
+    <view class="hero-line"></view>
+  </view>
+
+  <view class="upload-zone" bindtap="chooseScreenshot">
+    <image wx:if="{{screenshotPath}}" class="screenshot" mode="aspectFill" src="{{screenshotPath}}"></image>
+    <view wx:else class="upload-empty">
+      <view class="upload-mark">+</view>
+      <view class="upload-title">上传今日运动截图</view>
+      <view class="upload-subtitle">相册或拍照，点燃今日战绩</view>
+    </view>
+  </view>
+
+  <view class="score-strip">
+    <view class="score-label">预计积分</view>
+    <view class="score-value">{{scorePreview}}</view>
+  </view>
+
+  <view class="form-grid">
+    <view class="field">
+      <view class="field-label">里程 (km)</view>
+      <input
+        class="number-input"
+        type="digit"
+        placeholder="0.00"
+        placeholder-class="placeholder"
+        value="{{distance}}"
+        bindinput="onDistanceInput"
+      />
+    </view>
+
+    <view class="field">
+      <view class="field-label">累计爬升 (m)</view>
+      <input
+        class="number-input"
+        type="number"
+        placeholder="0"
+        placeholder-class="placeholder"
+        value="{{elevation}}"
+        bindinput="onElevationInput"
+      />
+    </view>
+  </view>
+
+  <view class="group-training-row">
+    <view class="group-training-label">是否参加本日团练 (+2分)</view>
+    <switch checked="{{isGroupTraining}}" color="#22e07a" bindchange="onGroupTrainingChange" />
+  </view>
+  <view class="group-training-warning">⚠️ 声明：团练加分需与现场合照/签到表核对，冒领将取消当次积分并可能影响阶段评优资格。</view>
+
+  <view class="template-section">
+    <view class="section-title">海报模板</view>
+    <scroll-view wx:if="{{templates.length}}" class="template-scroll" scroll-x enable-flex>
+      <view class="template-list">
+        <view
+          wx:for="{{templates}}"
+          wx:key="id"
+          class="template-card {{item.selected ? 'selected' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="selectTemplate"
+        >
+          <view class="template-thumb-wrap">
+            <image wx:if="{{item.thumbUrl}}" class="template-thumb" src="{{item.thumbUrl}}" mode="aspectFill"></image>
+            <view wx:else class="template-thumb-fallback">图片不可用</view>
+            <view wx:if="{{item.locked}}" class="template-lock-mask">
+              <view class="template-lock-icon">🔒</view>
+            </view>
+          </view>
+          <view class="template-name">{{item.name}}</view>
+          <view wx:if="{{item.locked}}" class="template-lock-text">需 {{item.unlockThresholdText}}km 解锁</view>
+        </view>
+      </view>
+    </scroll-view>
+    <view wx:else class="template-empty">暂无模板，使用默认主题色</view>
+  </view>
+
+  <button
+    class="submit-btn"
+    loading="{{submitting}}"
+    disabled="{{loading || submitting}}"
+    bindtap="submitCheckin"
+  >生成打卡海报</button>
+
+  <view wx:if="{{showPosterModal}}" class="poster-modal">
+    <view class="poster-modal-mask" bindtap="closePosterModal"></view>
+    <view class="poster-preview-panel">
+      <image class="poster-preview-image" src="{{posterTempUrl}}" mode="widthFix"></image>
+      <button class="poster-share-btn" bindtap="sharePoster">发到微信群 / 保存相册</button>
+    </view>
+  </view>
+
+  <canvas id="posterCanvas" class="poster-canvas" type="2d"></canvas>
+</view>

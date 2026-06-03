@@ -1,0 +1,179 @@
+page {
+  background: #0f1210;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 46rpx 28rpx 140rpx;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, #151a16 0%, #0f1210 50%, #22130e 100%);
+}
+
+.header {
+  padding: 22rpx 4rpx 30rpx;
+}
+
+.eyebrow {
+  color: #ff6a2a;
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.title {
+  margin-top: 14rpx;
+  color: #ffffff;
+  font-size: 52rpx;
+  font-weight: 900;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10rpx;
+  padding: 8rpx;
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tab {
+  height: 72rpx;
+  border-radius: 8rpx;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 26rpx;
+  font-weight: 800;
+  line-height: 72rpx;
+  text-align: center;
+}
+
+.tab.active {
+  background: #22e07a;
+  color: #07100b;
+}
+
+.table-head {
+  display: grid;
+  grid-template-columns: 88rpx 1fr 150rpx 112rpx;
+  align-items: center;
+  margin-top: 28rpx;
+  padding: 0 22rpx;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.distance-head,
+.score-head {
+  text-align: right;
+}
+
+.loading {
+  margin-top: 28rpx;
+  padding: 52rpx 0;
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 28rpx;
+  text-align: center;
+}
+
+.list {
+  margin-top: 14rpx;
+}
+
+.runner {
+  display: grid;
+  grid-template-columns: 88rpx 1fr 150rpx 112rpx;
+  align-items: center;
+  min-height: 108rpx;
+  margin-top: 14rpx;
+  padding: 0 22rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+}
+
+.runner.gold {
+  border-color: rgba(255, 205, 74, 0.76);
+  background: linear-gradient(90deg, rgba(255, 205, 74, 0.24), rgba(255, 255, 255, 0.08));
+}
+
+.runner.silver {
+  border-color: rgba(207, 216, 226, 0.72);
+  background: linear-gradient(90deg, rgba(207, 216, 226, 0.2), rgba(255, 255, 255, 0.08));
+}
+
+.runner.bronze {
+  border-color: rgba(214, 132, 71, 0.72);
+  background: linear-gradient(90deg, rgba(214, 132, 71, 0.2), rgba(255, 255, 255, 0.08));
+}
+
+.rank-badge {
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 24rpx;
+  font-weight: 900;
+  line-height: 58rpx;
+  text-align: center;
+}
+
+.rank-badge.gold {
+  background: #ffcd4a;
+  color: #1f1600;
+}
+
+.rank-badge.silver {
+  background: #d8e0ea;
+  color: #1b2229;
+}
+
+.rank-badge.bronze {
+  background: #d68447;
+  color: #211006;
+}
+
+.runner-name {
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.distance {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 24rpx;
+  font-weight: 700;
+  text-align: right;
+}
+
+.score {
+  color: #22e07a;
+  font-size: 32rpx;
+  font-weight: 900;
+  text-align: right;
+}
+
+.empty {
+  margin-top: 28rpx;
+  padding: 54rpx 32rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.12);
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.empty-title {
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.empty-text {
+  margin-top: 14rpx;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 26rpx;
+}
